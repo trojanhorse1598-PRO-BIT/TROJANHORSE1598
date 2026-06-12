@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio — Trojan Horse</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="drone.css" />
+</head>
+<body>
+  <div class="wallpaper wallpaper-portfolio"></div>
+  <div class="wallpaper-overlay tint-portfolio"></div>
+
+  <div class="bg-shapes">
+    <div class="shape shape-1" style="background:#6c63ff;"></div>
+    <div class="shape shape-2" style="background:#4ade80;"></div>
+    <div class="shape shape-3" style="background:#00d2ff;"></div>
+  </div>
+
+  <nav class="navbar">
+    <a href="drone-store.html" class="nav-logo">🚁 DroneVest</a>
+    <div class="nav-links">
+      <a href="drone-store.html" class="nav-link">Store</a>
+      <a href="drone-portfolio.html" class="nav-link active-nav">Portfolio</a>
+      <a href="drone-earnings.html" class="nav-link">Earnings</a>
+      <a href="drone-referral.html" class="nav-link">🎁 Referral</a>
+      <a href="index.html" class="nav-link nav-link-outline">Account</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap" style="padding-top:110px;">
+    <div class="port-header">
+      <div>
+        <h1 class="page-title" style="font-size:36px; text-align:left;">My Drone Fleet</h1>
+        <p style="color:var(--text-muted); font-size:15px; margin-top:4px;">Track all your active investments</p>
+      </div>
+      <a href="drone-store.html" class="btn btn-primary"
+         style="width:auto; padding:12px 24px; text-decoration:none; white-space:nowrap;">
+        + Buy More
+      </a>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="port-summary" id="port-summary"></div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <div style="font-size:64px; margin-bottom:16px;">🚁</div>
+      <h2>No drones yet</h2>
+      <p>Head to the store and purchase your first drone to start earning.</p>
+      <a href="drone-store.html" class="btn btn-primary"
+         style="width:auto; padding:14px 32px; text-decoration:none; margin-top:8px;">
+        Browse Drones
+      </a>
+    </div>
+
+    <!-- Portfolio List -->
+    <div id="portfolio-list"></div>
+  </div>
+
+  <script src="drone-data.js"></script>
+  <script src="drone-portfolio.js"></script>
+</body>
+</html>

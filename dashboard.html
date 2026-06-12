@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trojan Horse — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="trojan.css" />
+</head>
+<body>
+  <div class="wallpaper"></div>
+  <div class="wallpaper-overlay"></div>
+  <div class="gold-particles" id="particles"></div>
+
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-logo">
+      <img src="APP LOGO.png" alt="Trojan Horse" class="nav-logo-img" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">TROJAN</span>
+        <span class="nav-logo-horse">— HORSE —</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="drone-store.html" class="nav-link">Invest</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="profile.html" class="nav-link">Profile</a>
+      <a href="signin.html" class="nav-link nav-link-gold">Sign Out</a>
+    </div>
+  </nav>
+
+  <div class="container" style="justify-content:flex-start; padding-top:120px;">
+    <div class="dashboard-banner">
+      <div>
+        <p class="banner-sub">⚔️ Welcome back, Warrior</p>
+        <h1 class="banner-title">Good to see you, <span id="dash-name">Warrior</span>!</h1>
+        <p class="banner-desc">Your Trojan Horse fleet is deployed and earning.</p>
+      </div>
+      <img src="APP LOGO.png" alt="TH" class="banner-logo" />
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div><p class="stat-value">128</p><p class="stat-label">Activities</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👑</div>
+        <div><p class="stat-value">Elite</p><p class="stat-label">Rank</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🚁</div>
+        <div><p class="stat-value" id="drone-count">0</p><p class="stat-label">Drones Active</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div><p class="stat-value">Verified</p><p class="stat-label">Phone & Email</p></div>
+      </div>
+    </div>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="actions-grid">
+      <a href="drone-store.html" class="action-card">
+        <div class="action-icon">🚁</div>
+        <p class="action-label">Buy Drones</p>
+      </a>
+      <a href="drone-portfolio.html" class="action-card">
+        <div class="action-icon">📈</div>
+        <p class="action-label">Portfolio</p>
+      </a>
+      <a href="drone-earnings.html" class="action-card">
+        <div class="action-icon">💰</div>
+        <p class="action-label">Earnings</p>
+      </a>
+      <a href="drone-referral.html" class="action-card">
+        <div class="action-icon">🎁</div>
+        <p class="action-label">Referrals</p>
+      </a>
+      <a href="profile.html" class="action-card">
+        <div class="action-icon">👤</div>
+        <p class="action-label">Profile</p>
+      </a>
+      <a href="about.html" class="action-card">
+        <div class="action-icon">⚔️</div>
+        <p class="action-label">About</p>
+      </a>
+    </div>
+  </div>
+
+  <script src="drone-data.js"></script>
+  <script>
+    const name = sessionStorage.getItem('th_name');
+    if (name) document.getElementById('dash-name').textContent = name;
+    const p = getPortfolio();
+    document.getElementById('drone-count').textContent = p.length;
+  </script>
+  <script src="particles.js"></script>
+</body>
+</html>

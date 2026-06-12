@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trojan Horse — Reset Password</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="trojan.css" />
+</head>
+<body>
+  <div class="wallpaper"></div>
+  <div class="wallpaper-overlay"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="APP LOGO.png" alt="Trojan Horse" class="nav-logo-img" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">TROJAN</span>
+        <span class="nav-logo-horse">— HORSE —</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="signin.html" class="nav-link">Sign In</a>
+      <a href="index.html" class="nav-link">Sign Up</a>
+      <a href="drone-store.html" class="nav-link nav-link-gold">Invest</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card" style="max-width:440px;" id="step-request">
+      <div class="card-header">
+        <img src="APP LOGO.png" alt="TH" class="card-logo" />
+        <h1>Reset Password</h1>
+        <p>Enter your phone number and we'll send a reset code</p>
+      </div>
+
+      <div class="form-group">
+        <label for="reset-phone">Phone Number <span class="required-star">*</span></label>
+        <div class="input-wrap phone-wrap">
+          <select id="reset-cc" aria-label="Country code">
+            <option value="+256">🇺🇬 +256</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+234">🇳🇬 +234</option>
+            <option value="+254">🇰🇪 +254</option>
+            <option value="+27">🇿🇦 +27</option>
+          </select>
+          <input type="tel" id="reset-phone" placeholder="700 000 000" />
+        </div>
+        <span class="error" id="err-reset-phone"></span>
+      </div>
+
+      <button class="btn btn-gold" onclick="sendReset()">Send Reset Code →</button>
+      <p class="signin-link"><a href="signin.html">← Back to Sign In</a></p>
+    </div>
+
+    <div class="card" style="max-width:440px; display:none;" id="step-sent">
+      <div class="success-screen">
+        <img src="APP LOGO.png" alt="TH" class="success-logo" />
+        <h1>Code Sent!</h1>
+        <p>We sent a 6-digit reset code to your phone.<br>It expires in 15 minutes.</p>
+        <button class="btn btn-gold" onclick="location.href='signin.html'">Back to Sign In</button>
+        <p class="signin-link" style="margin-top:16px;">
+          Didn't receive it? <a href="#" onclick="resend()">Resend</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function sendReset() {
+      const phone = document.getElementById('reset-phone').value.trim();
+      const errEl = document.getElementById('err-reset-phone');
+      if (!phone || phone.length < 7) {
+        errEl.textContent = 'Please enter a valid phone number.';
+        return;
+      }
+      errEl.textContent = '';
+      document.getElementById('step-request').style.display = 'none';
+      document.getElementById('step-sent').style.display = 'block';
+    }
+    function resend() {
+      document.getElementById('step-request').style.display = 'block';
+      document.getElementById('step-sent').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

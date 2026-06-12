@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trojan Horse — Drone Store</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="drone.css" />
+</head>
+<body>
+  <div class="wallpaper wallpaper-drone"></div>
+  <div class="wallpaper-overlay tint-store"></div>
+
+  <div class="bg-shapes">
+    <div class="shape shape-1" style="background:#00d2ff;"></div>
+    <div class="shape shape-2" style="background:#6c63ff;"></div>
+    <div class="shape shape-3" style="background:#4ade80;"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="drone-store.html" class="nav-logo">
+      <img src="APP LOGO.png" alt="Trojan Horse" class="nav-logo-img" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">Trojan Horse</span>
+        <span class="nav-logo-sub">Drone Investment</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="drone-store.html" class="nav-link active-nav">Store</a>
+      <a href="drone-portfolio.html" class="nav-link">Portfolio</a>
+      <a href="drone-earnings.html" class="nav-link">Earnings</a>
+      <a href="drone-referral.html" class="nav-link">🎁 Referral</a>
+      <a href="index.html" class="nav-link nav-link-outline">Account</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <!-- Hero -->
+    <div class="drone-hero">
+      <p class="hero-badge">🚀 Passive Income · Weekday Returns</p>
+      <h1 class="hero-title">Invest in Drones.<br>Earn While You Sleep.</h1>
+      <p class="hero-sub">Purchase a drone, deploy it, and watch your investment grow every weekday. Weekends are yours to enjoy.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hs-val">32</span>
+          <span class="hs-label">Drone Models</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hs-val">2%–8%</span>
+          <span class="hs-label">Daily Return</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hs-val">Weekday</span>
+          <span class="hs-label">Payout Cycle</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterDrones('all', this)">⚡ All</button>
+      <button class="filter-btn" onclick="filterDrones('E', this)">🔵 E Series</button>
+      <button class="filter-btn" onclick="filterDrones('G', this)">🟢 G Series</button>
+      <button class="filter-btn" onclick="filterDrones('A', this)">🟣 A Series</button>
+      <button class="filter-btn" onclick="filterDrones('Z', this)">🔴 Z Series</button>
+    </div>
+
+    <!-- Drone Grid -->
+    <div class="drone-grid" id="drone-grid"></div>
+
+    <!-- Purchase Modal -->
+    <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal" id="purchase-modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-drone-icon" id="modal-icon"></div>
+      <h2 id="modal-name"></h2>
+      <p class="modal-tier" id="modal-tier"></p>
+      <div class="modal-stats" id="modal-stats"></div>
+      <div class="modal-calc">
+        <p class="calc-label">Projected earnings after <strong id="modal-days"></strong> days:</p>
+        <p class="calc-amount" id="modal-projected"></p>
+        <p class="calc-note">Weekends are excluded from the payout cycle.</p>
+      </div>
+      <div class="modal-qty">
+        <label>Quantity</label>
+        <div class="qty-wrap">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="modal-qty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <div class="modal-total">
+        Total: <strong id="modal-total"></strong>
+      </div>
+      <button class="btn btn-primary" onclick="confirmPurchase()" style="margin-top:8px;">
+        🚁 Purchase Now
+      </button>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="drone-data.js"></script>
+  <script src="drone-store.js"></script>
+</body>
+</html>
